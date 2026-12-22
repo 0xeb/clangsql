@@ -47,8 +47,11 @@ jobs:
         run: |
           # From the Ubuntu archive (24.04 and 26.04 both carry LLVM 18), not
           # apt.llvm.org, which publishes no repository for a new release at first.
+          # clang-N ships ClangConfig.cmake; without it find_package(Clang) falls
+          # through to the runner's preinstalled LLVM, whose config names static
+          # libraries that are not installed.
           sudo apt-get update
-          sudo apt-get install -y libclang-${{ matrix.llvm_version }}-dev
+          sudo apt-get install -y clang-${{ matrix.llvm_version }} libclang-${{ matrix.llvm_version }}-dev
           echo "LLVM_DIR=/usr/lib/llvm-${{ matrix.llvm_version }}" >> $GITHUB_ENV
           # Point find_package(Clang) at the right cmake config — the runner
           # has clang-17 pre-installed whose static archives are incomplete;
