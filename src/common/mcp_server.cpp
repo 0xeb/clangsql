@@ -98,18 +98,14 @@ int ClangsqlMCPServer::start(int port, QueryCallback query_cb,
         {"required", Json::array({"query"})}
     };
 
-    Json query_output_schema = {
-        {"type", "object"},
-        {"properties", {
-            {"result", {{"type", "string"}}},
-            {"success", {{"type", "boolean"}}}
-        }}
-    };
-
+    // No outputSchema: the tools return text content, not structuredContent.
+    // Declaring an outputSchema without returning structuredContent violates the
+    // MCP spec, and clients that enforce it (the official Python SDK, Copilot
+    // CLI) reject every call.
     fastmcpp::tools::Tool sql_query_tool{
         "clangsql_query",
         query_input_schema,
-        query_output_schema,
+        Json(),
         [this](const Json& args) -> Json {
             std::string query = args.value("query", "");
             if (query.empty()) {

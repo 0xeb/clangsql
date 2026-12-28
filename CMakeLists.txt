@@ -6,7 +6,7 @@
 # See LICENSE.
 #
 cmake_minimum_required(VERSION 3.20)
-project(clangsql VERSION 0.0.8 LANGUAGES C CXX)
+project(clangsql VERSION 0.0.9 LANGUAGES C CXX)
 
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
